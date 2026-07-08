@@ -1,0 +1,64 @@
+{
+    "app-id": "io.github.who2us.HAAgentForBazzite",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "50",
+    "sdk": "org.gnome.Sdk",
+    "command": "ha-agent-for-bazzite",
+
+    "//": "NVIDIA GPU temps need one more permission: --talk-name=org.freedesktop.Flatpak (so sensors.py can run nvidia-smi on the host via flatpak-spawn). It's left out below on purpose \u2014 it's a broad ask that Flathub reviewers scrutinize closely, and everything else works fine without it. Add it to finish-args if you want that feature and are ready to justify it in review.",
+
+    "finish-args": [
+        "--share=ipc",
+        "--share=network",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--device=dri",
+
+        "--talk-name=org.mpris.MediaPlayer2.*",
+
+        "--filesystem=/sys/class/hwmon:ro"
+    ],
+
+    "cleanup": ["/include", "/lib/pkgconfig", "/man", "/share/doc", "/share/man", "*.la", "*.a"],
+
+    "modules": [
+        {
+            "name": "ha-agent-for-bazzite",
+            "buildsystem": "simple",
+            "//": "All four Python dependencies plus the app's own source are resolved in ONE pip invocation on purpose \u2014 that way pip's dependency resolver sees everything at once (wheel needs packaging>=24.0, our own pyproject.toml needs setuptools), instead of relying on one flatpak module being able to see files a previous module installed to /app, which isn't guaranteed. This exact combined command was test-run end to end (verified imports + console-script entry point) before being put here.",
+            "build-commands": [
+                "pip3 install --no-index --find-links=\"file://${PWD}\" --prefix=/app setuptools packaging wheel paho-mqtt .",
+                "install -Dm644 data/io.github.who2us.HAAgentForBazzite.desktop /app/share/applications/io.github.who2us.HAAgentForBazzite.desktop",
+                "install -Dm644 data/io.github.who2us.HAAgentForBazzite.metainfo.xml /app/share/metainfo/io.github.who2us.HAAgentForBazzite.metainfo.xml",
+                "install -Dm644 data/io.github.who2us.HAAgentForBazzite.svg /app/share/icons/hicolor/scalable/apps/io.github.who2us.HAAgentForBazzite.svg"
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/34/26/f5d29e25ffdb535afef2d35cdb55b325298f96debd670da4c325e08d70f4/setuptools-83.0.0.tar.gz",
+                    "sha256": "025bccbbf0fa05b6192bc64ae1e7b16e001fd6d6d4d5de03c97b1c1ade523bef"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/df/b2/87e62e8c3e2f4b32e5fe99e0b86d576da1312593b39f47d8ceef365e95ed/packaging-26.2-py3-none-any.whl",
+                    "sha256": "5fc45236b9446107ff2415ce77c807cee2862cb6fac22b8a73826d0693b0980e"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/87/1b/9e33c09813d65e248f7f773119148a612516a4bea93e9c6f545f78455b7c/wheel-0.47.0-py3-none-any.whl",
+                    "sha256": "212281cab4dff978f6cedd499cd893e1f620791ca6ff7107cf270781e587eced"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/c4/cb/00451c3cf31790287768bb12c6bec834f5d292eaf3022afc88e14b8afc94/paho_mqtt-2.1.0-py3-none-any.whl",
+                    "sha256": "6db9ba9b34ed5bc6b6e3812718c7e06e2fd7444540df2455d2c51bd58808feee"
+                },
+                {
+                    "type": "git",
+                    "url": "https://github.com/who2us/ha-agent-for-bazzite.git",
+                    "tag": "v0.1.0"
+                }
+            ]
+        }
+    ]
+}

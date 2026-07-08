@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.who2us.HAAgentForBazzite</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>HA Agent for Bazzite</name>
+  <summary>Publish your gaming PC's stats to Home Assistant over MQTT</summary>
+  <description>
+    <p>
+      HA Agent for Bazzite turns your Bazzite gaming PC or handheld into a
+      set of Home Assistant sensors. Point it at your MQTT broker and it
+      registers itself as one device with several sensors automatically,
+      no YAML editing required:
+    </p>
+    <ul>
+      <li>Logged-in user</li>
+      <li>Media playback state, player, title, and artist (via MPRIS)</li>
+      <li>CPU, GPU, and NVMe temperatures</li>
+    </ul>
+    <p>More sensors are planned: battery level, currently running game, and playtime.</p>
+  </description>
+  <launchable type="desktop-id">io.github.who2us.HAAgentForBazzite.desktop</launchable>
+  <url type="homepage">https://github.com/who2us/ha-agent-for-bazzite</url>
+  <url type="bugtracker">https://github.com/who2us/ha-agent-for-bazzite/issues</url>
+
+  <!--
+    TODO before submitting to Flathub: Flathub requires at least one real
+    screenshot. Take one of the settings window, host it (e.g. under a
+    docs/ folder in your repo) and add:
+
+    <screenshots>
+      <screenshot type="default">
+        <image>https://raw.githubusercontent.com/who2us/ha-agent-for-bazzite/main/docs/screenshot-main.png</image>
+        <caption>The main settings window</caption>
+      </screenshot>
+    </screenshots>
+  -->
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.1.0" date="2026-07-05">
+      <description>
+        <p>Initial release: username, media state, and temperature sensors.</p>
+      </description>
+    </release>
+  </releases>
+
+  <categories>
+    <category>Utility</category>
+  </categories>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#3584e4</color>
+    <color type="primary" scheme_preference="dark">#1a5fb4</color>
+  </branding>
+</component>

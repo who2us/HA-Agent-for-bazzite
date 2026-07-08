@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62a0ea"/>
+      <stop offset="1" stop-color="#1a5fb4"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+
+  <!-- game controller body -->
+  <path d="M40 58
+           h48
+           a16 16 0 0 1 16 16
+           l3 20
+           a10 10 0 0 1 -17 8
+           l-10 -12
+           h-32
+           l-10 12
+           a10 10 0 0 1 -17 -8
+           l3 -20
+           a16 16 0 0 1 16 -16
+           z"
+        fill="#ffffff" opacity="0.95"/>
+
+  <!-- d-pad -->
+  <rect x="49" y="66" width="6" height="16" rx="1.5" fill="#1a5fb4"/>
+  <rect x="43" y="72" width="18" height="6" rx="1.5" fill="#1a5fb4"/>
+
+  <!-- face buttons -->
+  <circle cx="82" cy="70" r="3.4" fill="#1a5fb4"/>
+  <circle cx="90" cy="78" r="3.4" fill="#1a5fb4"/>
+
+  <!-- broadcast / MQTT signal arcs -->
+  <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.95">
+    <path d="M78 36 a14 14 0 0 1 14 14"/>
+    <path d="M78 26 a24 24 0 0 1 24 24"/>
+  </g>
+</svg>

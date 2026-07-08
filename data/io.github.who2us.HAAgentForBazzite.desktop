@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HA Agent for Bazzite
+Comment=Publish your gaming PC's stats to Home Assistant over MQTT
+Exec=ha-agent-for-bazzite
+Icon=io.github.who2us.HAAgentForBazzite
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+Keywords=Home Assistant;MQTT;Sensors;Gaming;Bazzite;
